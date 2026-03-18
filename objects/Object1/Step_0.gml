@@ -1,3 +1,7 @@
+if keyboard_check_pressed(ord("F"))
+{
+    window_set_fullscreen(!window_get_fullscreen());
+}
 if (global.paused) exit;
 survival_time += 1;
 if (xp >= xp_to_next)
@@ -55,7 +59,8 @@ move_wrap(true, true, 0);
 if mouse_check_button_pressed(mb_left)
 {
 var b = instance_create_layer(x, y, "Instances", Object5_1);
-b.direction = image_angle;
+var dir = point_direction(x, y, mouse_x, mouse_y);
+b.direction = dir;
 b.damage = damage;
 b.image_xscale = 1 + (weapon_level * 0.2);
 b.image_yscale = 1 + (weapon_level * 0.2);
@@ -67,7 +72,7 @@ for (var i = 0; i < extra_bullets; i++)
 		extra.damage = damage;
 		extra.image_xscale = 1 + (weapon_level * 0.2);
 		extra.image_yscale = 1 + (weapon_level * 0.2);
-		extra.direction = image_angle + random_range(-25, 25);
+	    extra.direction = dir + random_range(-25, 25);
 }
 	audio_play_sound(snd_gunshot, 0, false);
 }
@@ -92,4 +97,24 @@ if (keyboard_check(ord("D")))
 { 
 	hspeed = speed; image_angle = 0; 
 }     
+if (keyboard_check_pressed(vk_space) && dash_cooldown <= 0)
+{
+    dash_speed = 20;      
+    dash_direction = image_angle;
+    dash_time = 10;         
 
+    dash_cooldown = 600;    
+}
+
+if (dash_time > 0)
+{
+    x += lengthdir_x(dash_speed, dash_direction);
+    y += lengthdir_y(dash_speed, dash_direction);
+    dash_speed *= 0.8;
+    dash_time--;
+}
+
+if (dash_cooldown > 0)
+{
+    dash_cooldown--;
+}

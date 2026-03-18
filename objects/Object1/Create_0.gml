@@ -19,3 +19,10 @@ hp_level = 1;
 move_speed = 1;
 damage = 1;
 global.paused = false;
+window_set_fullscreen(true);
+flash_timer = 0;
+dash_speed = 0;
+dash_direction = 0;
+dash_time = 0;
+
+dash_cooldown = 0;

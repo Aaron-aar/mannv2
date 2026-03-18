@@ -67,3 +67,23 @@ draw_set_color(c_blue)
 draw_rectangle(bar_x, bar_y, bar_x + (xp / xp_to_next) * bar_width, bar_y + bar_height, false)
 draw_set_color(c_white)
 draw_text(bar_x + bar_width/2, bar_y + bar_height + 5, "XP");
+
+
+var txt;
+
+if (dash_cooldown <= 0)
+{
+    txt = "Dash: Ready";
+}
+else
+{
+    txt = "Dash: " + string(ceil(dash_cooldown / 60));
+}
+
+draw_set_halign(fa_right);
+draw_set_valign(fa_bottom);
+
+draw_text(display_get_gui_width(), display_get_gui_height(), txt);
+
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);

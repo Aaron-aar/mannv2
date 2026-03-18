@@ -1,5 +1,17 @@
 if (global.paused) return;
-
+if (flash_timer > 0)
+{
+    flash_timer--;
+}
+if (flash_timer > 0)
+{
+    flash_timer--;
+    image_blend = c_red;
+}
+else
+{
+    image_blend = c_white;
+}
 if (instance_exists(Object1) && Object1.leveling_up) return;
 if (instance_exists(Object1))
 {
